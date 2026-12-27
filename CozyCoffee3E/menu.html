@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu | Cozy Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site">
+        <a class="logo" href="index.html">Cozy Coffee</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" aria-current="page">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Menu</h1>
+        <p>Everything is made to order. Pick a coffee, then fill in your order below. Prices are in Philippine pesos.</p>
+
+        <ul class="cards">
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/espresso.jfif" alt="Illustration of a small white cup of espresso with golden crema on a saucer, with a spoon and coffee beans" width="480" height="360"></a>
+                <h3>Espresso</h3>
+                <p>Two shots, pulled short.</p>
+                <p class="price-line">Small ₱149 &middot; Large ₱179</p>
+                <button type="button" onclick="selectCoffee('Espresso')">Order Espresso</button>
+            </li>
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/flatwhite2.jfif" alt="Illustration of a flat white in a white mug with creamy foam" width="480" height="360"></a>
+                <h3>Flat white</h3>
+                <p>Two shots, whole milk.</p>
+                <p class="price-line">Small ₱119 &middot; Large ₱159</p>
+                <button type="button" onclick="selectCoffee('Flat white')">Order Flat white</button>
+            </li>
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/longblack.jfif" alt="Illustration of a steaming black coffee in a white mug" width="480" height="360"></a>
+                <h3>Long black</h3>
+                <p>Double espresso over hot water.</p>
+                <p class="price-line">Small ₱149 &middot; Large ₱179</p>
+                <button type="button" onclick="selectCoffee('Long black')">Order Long black</button>
+            </li>
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/oatvanilla.jfif" alt="Illustration of an oat vanilla latte in a mug with a vanilla flower and pod" width="480" height="360"></a>
+                <h3>Oat vanilla latte</h3>
+                <p>One shot, oat milk, vanilla.</p>
+                <p class="price-line">Small ₱149 &middot; Large ₱179</p>
+                <button type="button" onclick="selectCoffee('Oat vanilla latte')">Order Oat vanilla latte</button>
+            </li>
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/icedvanilla.jfif" alt="Illustration of an iced hazelnut coffee in a tall glass with ice and a straw" width="480" height="360"></a>
+                <h3>Iced hazelnut</h3>
+                <p>Two shots, almond milk, hazelnut, ice.</p>
+                <p class="price-line">Small ₱149 &middot; Large ₱179</p>
+                <button type="button" onclick="selectCoffee('Iced hazelnut')">Order Iced hazelnut</button>
+            </li>
+            <li>
+                <a class="pic-link" href="gallery.html"><img src="pictures/coldbrew.jpg" alt="Illustration of dark cold brew coffee over ice in a tall glass" width="480" height="360"></a>
+                <h3>Cold brew</h3>
+                <p>Steeped 18 hours, served over ice.</p>
+                <p class="price-line">Small ₱149 &middot; Large ₱179</p>
+                <button type="button" onclick="selectCoffee('Cold brew')">Order Cold brew</button>
+            </li>
+        </ul>
+
+        <section id="order" aria-labelledby="orderTitle">
+            <h2 id="orderTitle">Your order</h2>
+            <form id="orderForm">
+                <p>Selected coffee: <span id="coffeeName">None yet</span></p>
+                <label>Size:
+                    <select id="size">
+                        <option value="Small">Small</option>
+                        <option value="Large">Large</option>
+                    </select>
+                </label>
+                <label>Quantity:
+                    <input type="number" id="quantity" value="1" min="1" max="20">
+                </label>
+                <label>Table number (1 to 12):
+                    <input type="number" id="table" value="1" min="1" max="12">
+                </label>
+                <button type="submit">Add to order</button>
+            </form>
+
+            <h3>Order summary</h3>
+            <ul id="orderList"></ul>
+            <p id="orderTotal">Nothing in your order yet.</p>
+            <button type="button" id="placeBtn">Place order</button>
+            <p id="orderMsg" role="status"></p>
+        </section>
+
+        <div class="table-wrap">
+            <table>
+                <caption>Full price list</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Drink</th>
+                        <th scope="col">What is in it</th>
+                        <th scope="col">Small</th>
+                        <th scope="col">Large</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Espresso</th><td>Two shots, pulled short</td><td class="num">₱50.00</td><td class="num">₱65.00</td></tr>
+                    <tr><th scope="row">Flat white</th><td>Two shots, whole milk</td><td class="num">₱40.00</td><td class="num">₱47.50</td></tr>
+                    <tr><th scope="row">Long black</th><td>Double espresso over hot water</td><td class="num">₱35.00</td><td class="num">₱40.00</td></tr>
+                    <tr><th scope="row">Oat vanilla latte</th><td>One shot, oat milk, vanilla</td><td class="num">₱47.50</td><td class="num">₱55.00</td></tr>
+                    <tr><th scope="row">Iced hazelnut</th><td>Two shots, almond milk, hazelnut, ice</td><td class="num">₱47.50</td><td class="num">₱55.00</td></tr>
+                    <tr><th scope="row">Cold brew</th><td>Steeped 18 hours, served over ice</td><td class="num">₱40.00</td><td class="num">₱47.50</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>Cozy Coffee &middot; Talamban Cebu Grand Mall &middot; <a href="contact.html">Contact us</a></p>
+    </footer>
+
+    <script>
+        const PRICES = {
+            "Espresso": {Small: 149, Large: 179},
+            "Flat white": {Small: 119, Large: 159},
+            "Long black": {Small: 129, Large: 159},
+            "Oat vanilla latte": {Small: 144, Large: 199},
+            "Iced hazelnut": {Small: 149, Large: 179},
+            "Cold brew": {Small: 119, Large: 144}
+        };
+        let current = null;
+        let order = [];
+        const money = n => "₱" + n.toFixed(2);
+        const msg = text => { document.getElementById("orderMsg").textContent = text; };
+
+        function selectCoffee(name) {
+            current = name;
+            document.getElementById("coffeeName").textContent = name;
+            msg("");
+            document.getElementById("order").scrollIntoView({behavior: "smooth"});
+        }
+
+        function renderOrder() {
+            const list = document.getElementById("orderList");
+            list.textContent = "";
+            let total = 0;
+            order.forEach((item, i) => {
+                const cost = PRICES[item.name][item.size] * item.qty;
+                total += cost;
+                const li = document.createElement("li");
+                const text = document.createElement("span");
+                text.textContent = item.qty + " x " + item.size + " " + item.name + " - " + money(cost);
+                const rm = document.createElement("button");
+                rm.type = "button";
+                rm.className = "small";
+                rm.textContent = "Remove";
+                rm.addEventListener("click", () => { order.splice(i, 1); renderOrder(); });
+                li.append(text, rm);
+                list.append(li);
+            });
+            document.getElementById("orderTotal").textContent =
+                order.length ? "Total: " + money(total) : "Nothing in your order yet.";
+        }
+
+        document.getElementById("orderForm").addEventListener("submit", e => {
+            e.preventDefault();
+            if (!current) { msg("Please pick a coffee first."); return; }
+            const qty = parseInt(document.getElementById("quantity").value, 10) || 1;
+            order.push({name: current, size: document.getElementById("size").value, qty: qty});
+            msg(current + " added to your order.");
+            renderOrder();
+        });
+
+        document.getElementById("placeBtn").addEventListener("click", () => {
+            if (!order.length) { msg("Add a coffee to your order first."); return; }
+            const total = order.reduce((t, o) => t + PRICES[o.name][o.size] * o.qty, 0);
+            const table = parseInt(document.getElementById("table").value, 10);
+            // we only have 12 tables, so anything else is not allowed
+            if (!table || table < 1 || table > 12) { msg("Please choose a table from 1 to 12."); return; }
+            msg("Order placed for table " + table + ". Total " + money(total) + ". Thank you!");
+            order = [];
+            renderOrder();
+        });
+    </script>
+</body>
+</html>
